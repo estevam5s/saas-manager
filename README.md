@@ -1,137 +1,181 @@
-# Next.js Admin Template with TypeScript & Shadcn UI
+<div align="center">
 
-**Studio Admin** - Includes multiple dashboards, authentication layouts, customizable theme presets, and more.
+<img src="public/logo-icon.png" alt="Logo: SaaS Manager" width="120" />
 
-<img src="https://github.com/arhamkhnz/next-shadcn-admin-dashboard/blob/main/media/dashboard.png?version=5" alt="Dashboard Screenshot">
+# SaaS Manager: painel para administrar um portfólio de SaaS
 
-Most admin templates I found, free or paid, felt cluttered, outdated, or too rigid. I built this as a cleaner alternative with features often missing in others, such as theme toggling and layout controls, while keeping the design modern, minimal, and flexible.
+**Produtos, métricas, finanças e assinaturas de vários SaaS num painel só.**
 
-> **View demo:** [studio admin](https://next-shadcn-admin-dashboard.vercel.app)
+Base em Next.js 16 para acompanhar um conjunto de SaaS: catálogo de produtos, métricas lidas de cada Supabase, finanças, ofertas e registros, com assinatura pela Stripe. A interface parte do modelo aberto Studio Admin.
 
-> [!NOTE]
-> Looking for the Base UI version? Check out [next-shadcn-admin-dashboard-baseui](https://github.com/arhamkhnz/next-shadcn-admin-dashboard-baseui).
+🔗 **Vitrine em uso:** [manager.sysresearch.com.br/vitrine](https://manager.sysresearch.com.br/vitrine) · **Modelo de origem:** [github.com/arhamkhnz/next-shadcn-admin-dashboard](https://github.com/arhamkhnz/next-shadcn-admin-dashboard)
 
-> [!TIP]
-> I’m also working on Nuxt.js, Svelte, and React (Vite + TanStack Router) versions of this dashboard. They’ll be live soon.
+> 🤝 **Vai continuar o projeto (você ou outro agente/dev)?** A versão que está no ar (Saastra) é outro projeto, `micro-saas-de-sucesso/saas-manager-dashboard`. Trabalhe lá para mudar a vitrine; este repositório é a base com o modelo completo.
 
-## Features
+<br/>
 
-- Built with Next.js 16, TypeScript, Tailwind CSS v4, and Shadcn UI  
-- Responsive and mobile-friendly  
-- Customizable theme presets (light/dark modes with color schemes like Tangerine, Brutalist, and more)  
-- Flexible layouts (collapsible sidebar, variable content widths)  
-- Authentication flows and screens  
-- Prebuilt dashboards (Default, CRM, Finance, Analytics, Productivity) plus legacy variants  
-- Role-Based Access Control (RBAC) with config-driven UI and multi-tenant support *(planned)*  
+![Next.js 16](https://img.shields.io/badge/Next.js_16-000000?style=for-the-badge&logo=nextdotjs&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
+![Tailwind CSS 4](https://img.shields.io/badge/Tailwind_CSS_4-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)
+![shadcn/ui](https://img.shields.io/badge/shadcn%2Fui-000000?style=for-the-badge&logo=shadcnui&logoColor=white)
+![Supabase](https://img.shields.io/badge/Supabase-3FCF8E?style=for-the-badge&logo=supabase&logoColor=white)
+![Stripe](https://img.shields.io/badge/Stripe-635BFF?style=for-the-badge&logo=stripe&logoColor=white)
+![Biome](https://img.shields.io/badge/Biome-60A5FA?style=for-the-badge&logo=biome&logoColor=white)
 
-> [!NOTE]
-> The default dashboard uses the **shadcn neutral** theme.  
-> It also includes additional color presets inspired by [Tweakcn](https://tweakcn.com):  
->
-> - Tangerine  
-> - Neo Brutalism  
-> - Soft Pop  
->
-> You can create more presets by following the same structure as the existing ones.
+</div>
 
-> Looking for the **Next.js 15** version?  
-> Check out the [`archive/next15`](https://github.com/arhamkhnz/next-shadcn-admin-dashboard/tree/archive/next15) branch.  
-> This branch contains the setup prior to upgrading to Next 16 and the React Compiler.
+---
 
-> Looking for the **Next.js 14 + Tailwind CSS v3** version?  
-> Check out the [`archive/next14-tailwindv3`](https://github.com/arhamkhnz/next-shadcn-admin-dashboard/tree/archive/next14-tailwindv3) branch.  
-> It has a different color theme and is not actively maintained, but I try to keep it updated with major changes.  
+## 📑 Sumário
 
-## Tech Stack
+1. [O que é](#-o-que-é)
+2. [É um SaaS ou Micro-SaaS?](#-é-um-saas-ou-micro-saas)
+3. [Visão geral em números](#-visão-geral-em-números)
+4. [Como funciona](#-como-funciona)
+5. [Telas](#-telas)
+6. [Rotas de API](#-rotas-de-api)
+7. [Banco de dados](#-banco-de-dados)
+8. [Rodar no computador](#-rodar-no-computador)
+9. [Problemas comuns](#-problemas-comuns)
+10. [Estrutura de pastas](#-estrutura-de-pastas)
+11. [Perguntas frequentes](#-perguntas-frequentes)
+12. [Licença](#-licença)
 
-- **Framework**: Next.js 16 (App Router), TypeScript, Tailwind CSS v4  
-- **UI Components**: Shadcn UI  
-- **Validation**: Zod  
-- **Forms & State Management**: React Hook Form, Zustand  
-- **Tables & Data Handling**: TanStack Table  
-- **Tooling & DX**: Biome, Husky  
+---
 
-## Screens
+## 🎯 O que é
 
-### Available
-- Default Dashboard  
-- CRM Dashboard  
-- Finance Dashboard  
-- Analytics Dashboard  
-- Productivity Dashboard  
-- E-commerce Dashboard  
-- Academy Dashboard  
-- Logistics Dashboard  
-- Chat Page  
-- Email Page  
-- Users Management  
-- Roles Management  
-- Kanban Board  
-- Invoice Page  
-- Calendar Page  
-- Authentication (4 screens)  
-- Legacy: Default v1, CRM v1, Finance v1, Analytics v1
+Painel em Next.js 16 para administrar um portfólio de SaaS: catálogo, métricas lidas de cada Supabase, finanças, ofertas e assinatura pela Stripe com webhook. Interface baseada no modelo aberto Studio Admin.
 
-### Planned
-I’ve added all the planned screens. Feel free to open an issue for requesting something specific.
+---
 
-## Colocation File System Architecture
+## 🏷 É um SaaS ou Micro-SaaS?
 
-This project follows a **colocation-based architecture** each feature keeps its own pages, components, and logic inside its route folder.  
-Shared UI, hooks, and configuration live at the top level, making the codebase modular, scalable, and easier to maintain as the app grows.
+**Base de SaaS**: tem planos, teste de 7 dias, checkout, portal de cobrança e webhook da Stripe.
 
-For a full breakdown of the structure with examples, see the [Next Colocation Template](https://github.com/arhamkhnz/next-colocation-template).
+---
 
-## Getting Started
+## 📊 Visão geral em números
 
-You can run this project locally, or deploy it instantly with Vercel.
+| Item | Quantidade |
+|---|---|
+| Arquivos no repositório | 362 |
+| Linhas de código | 36.515 |
+| Linguagens principais | TypeScript (telas), TypeScript, CSS, SQL |
+| Telas (rotas de página) | 39 |
+| Rotas de API | 6 |
 
-### Deploy with Vercel
+Contagem de 25/12/2026, sem dependências nem arquivos gerados pela instalação.
 
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Farhamkhnz%2Fnext-shadcn-admin-dashboard)
+---
 
-_Deploy your own copy with one click._
+## ⚡ Como funciona
 
-### Run locally
-
-1. **Clone the repository**
-   ```bash
-   git clone https://github.com/arhamkhnz/next-shadcn-admin-dashboard.git
-   ```
-   
-2. **Navigate into the project**
-   ```bash
-    cd next-shadcn-admin-dashboard
-   ```
-   
-3. **Install dependencies**
-   ```bash
-    npm install
-   ```
-
-4. **Start the development server**
-   ```bash
-   npm run dev
-   ```
-
-Your app will be running at [http://localhost:3000](http://localhost:3000)
-
-### Formatting and Linting
-
-Format, lint, and organize imports
-```bash
-npx @biomejs/biome check --write
+```mermaid
+flowchart LR
+  U[Usuário] --> P[Painel Next.js]
+  P --> S[(Supabase: produtos, métricas, finanças)]
+  P -- checkout e portal --> T[Stripe]
+  T -- webhook --> P
+  R[/api/refresh-metrics/] -- consulta cada projeto --> S
 ```
-> For more information on available rules, fixes, and CLI options, refer to the [Biome documentation](https://biomejs.dev/).
+
+1. Os produtos do portfólio ficam em `saas_products`.
+2. `/api/refresh-metrics` consulta cada projeto e grava os números em `saas_metrics`.
+3. O checkout cria a assinatura com teste grátis e o webhook da Stripe mantém o plano em dia.
 
 ---
 
-> [!IMPORTANT]  
-> This project is updated frequently. If you’re working from a fork or an older clone, pull the latest changes before syncing. Some updates may include breaking changes.
+## 🧩 Telas
+
+| Grupo | Telas |
+|---|---|
+| Visão geral | padrão, analytics, CRM, finanças, produtividade |
+| Portfólio | produtos (com página por produto), ofertas, incidentes |
+| Conta | cobrança, perfil, usuários, papéis |
+| Modelos do Studio Admin | academia, calendário, chat, comércio, faturas, kanban, logística, e-mail |
+| Públicas | início, termos e privacidade |
+
+Várias telas do grupo de modelos vieram prontas com o Studio Admin e usam dados de exemplo. Ligue cada uma ao banco antes de confiar nos números.
 
 ---
 
-Contributions are welcome. Feel free to open issues, feature requests, or start a discussion.
+## 🧭 Rotas de API
 
+| Rota | O que faz |
+|---|---|
+| `/api/checkout` | cria a sessão de pagamento com teste grátis |
+| `/api/portal` | abre o portal de cobrança da Stripe |
+| `/api/webhook` | recebe os avisos da Stripe |
+| `/api/refresh-metrics` | atualiza os números dos projetos |
+| `/api/telegram` | integração com o Telegram |
+| `/api/track` | registra visitas |
 
-**Happy Vibe Coding!**
+---
+
+## 💾 Banco de dados
+
+`database/01-schema.sql` cria `profiles`, `saas_products`, `saas_env_vars`, `saas_metrics`, `saas_finances`, `saas_offers` e `saas_logs`. `database/02-seed.sql` traz os dados iniciais. Confira as regras de acesso (RLS) de `saas_env_vars` antes de guardar qualquer segredo.
+
+---
+
+## 💻 Rodar no computador
+
+```bash
+npm install
+npm run dev      # http://localhost:3000
+npm run check    # estilo e erros com o Biome
+npm run build
+```
+
+Variáveis: endereço e chave pública do Supabase, `STRIPE_SECRET_KEY`, segredo do webhook e `TRIAL_DAYS` (7 se não for informado). Nunca envie o `.env` ao GitHub.
+
+---
+
+## 🩹 Problemas comuns
+
+| Sintoma | Causa e solução |
+|---|---|
+| Checkout responde 401 | a pessoa não está logada |
+| `price_not_configured` | o plano está sem o preço da Stripe em `plans` |
+| `no_customer` ao abrir o portal | a conta ainda não assinou nada |
+
+---
+
+## 📁 Estrutura de pastas
+
+```text
+src/app/(external)/        página pública
+src/app/(main)/dashboard/  telas do painel
+src/app/api/               rotas do servidor
+src/lib/                   Supabase, planos e preferências
+database/                  tabelas e dados iniciais
+media/                     imagens do modelo
+```
+
+---
+
+## ❓ Perguntas frequentes
+
+**Este é o código da vitrine que está no ar?**
+Não. A vitrine sai de `micro-saas-de-sucesso/saas-manager-dashboard`.
+
+**Os gráficos mostram dados reais?**
+As telas ligadas ao banco, sim. As que vieram do modelo mostram exemplos.
+
+**Posso usar em outro projeto?**
+Sim, respeitando a licença MIT do modelo.
+
+---
+
+## 📄 Licença
+
+MIT. O modelo Studio Admin é de Mohammed Arham Khan; o aviso dele está no arquivo [LICENSE](LICENSE) e precisa ser mantido.
+
+---
+
+<div align="center">
+
+Feito por [Estevam Souza](https://www.estevamsouza.com.br)
+
+</div>
